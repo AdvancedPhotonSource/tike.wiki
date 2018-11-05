@@ -7,7 +7,7 @@ Looking to integrate your tomography and/or pytchography solver into `tike`? Jus
 # Creating the prescribed interface
 `tike` prescribes a particular interface that must be followed in order to share information between tomography and ptychography solvers. The following information is collected and available for the solver.
 
-## Tomography
+## Ptychography
 ```python
 def tike.ptycho.reconstruct(
     data,  # detector intensities
@@ -18,9 +18,10 @@ def tike.ptycho.reconstruct(
     psi_corner,  # the min corner of psi
     **kwargs  # custom optional parameters
 )
+    your_solver(...)
     return new_psi
 ```
-## Ptychography
+## Tomography
 ```python
 def tike.tomo.reconstruct(
     obj,  # initial object grid guess
@@ -28,6 +29,7 @@ def tike.tomo.reconstruct(
     line_integrals,  # radon transform of object grid
     **kwargs  # custom optional parameters
 )
+    your_solver(...)
     return new_obj
 ```
 
