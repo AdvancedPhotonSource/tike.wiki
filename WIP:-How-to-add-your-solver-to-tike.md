@@ -7,7 +7,6 @@ Looking to integrate your tomography and/or pytchography solver into `tike`? Jus
 # Creating the prescribed interface
 `tike` prescribes a particular interface that must be followed in order to share information between tomography and ptychography solvers. The following information is collected and available for the solver.
 
-## Ptychography
 ```python
 def tike.ptycho.reconstruct(
     data,  # detector intensities
@@ -20,9 +19,8 @@ def tike.ptycho.reconstruct(
 )
     your_solver(...)
     return new_psi
-```
-## Tomography
-```python
+
+
 def tike.tomo.reconstruct(
     obj,  # initial object grid guess
     theta,  # view angle
@@ -33,11 +31,15 @@ def tike.tomo.reconstruct(
     return new_obj
 ```
 
-## Publish a python package that exposes your solver
-We want you to publish your own python package, so that we aren't responsible for maintaining code that we didn't write. In this model, your solver is an optional plugins which the end user doesn't need to download if they don't want to use it.
+More information about data types and shapes are available in the source.
 
-If it is too difficult for developers to figure out how to publish and distribute their code, then we should consider integrating all solvers into the `tike` codebase.
+## Regularization for ADMM
 
-## Creating a pull request to add your solver to `tike`
+[ADMM requires special regularization to solve the combined pytho-tomography problem. Write a blurb here about parameters that need to be added for the regularization term.]
+
+# Publish a python package that exposes your solver
+We want you to publish your own python package, so that we aren't responsible for maintaining code that we didn't write. In this model, your solver is an optional plugin which the end user doesn't need to download if they don't want to use it. If you want help figuring out how to publish and distribute a python package please ask!
+
+# Creating a pull request to add your solver to `tike`
 
 In order to integrate your solver with `tike`, you need to add it to our codebase as an available solver. This is done by giving it a unique name and adding it to the list of solvers in `tomo.reconstruct` or `ptycho.reconstruct`.
