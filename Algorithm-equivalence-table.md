@@ -1,11 +1,11 @@
 A table comparing the algorithm details of commonly named algorithms.
 
-| Common Name    | Batch size | Search direction     | Step method   | Objective          | Other |
-|----------------|------------|----------------------|---------------|--------------------|-------|
-| ePIE           | 1          |                      |               |                    |       |
-| Difference Map |            |                      |               |                    |       |
-| LSQ-ML         | any        | steepest descent     | least squares | maximum likelihood |       |
-| cgrad          | full       | conjugate gradients  | line search   | maximum likelihood |       |
+| Common Name    | Batch size | Search direction     | Step method   | Objective          | Problem type |
+|----------------|------------|----------------------|---------------|--------------------|--------------|
+| ePIE           | 1          |                      |               |                    | ptychography |
+| Difference Map |            |                      |               |                    | ptychography |
+| LSQ-ML         | any        | steepest descent     | least squares | maximum likelihood | ptychography |
+| cgrad          | full       | conjugate gradients  | line search   | maximum likelihood | any          |
 
 # Notes
 
