@@ -1,1 +1,0 @@
-A table which explains the algorithm details of commonly named algorithms.
